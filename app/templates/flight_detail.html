@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Flight Detail{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="header-row">
+    <div>
+      <h2>Flight Detail</h2>
+      <p class="intro">{{ flight.flight_number }} on {{ flight.departure_date }}</p>
+    </div>
+    <a class="secondary-link" href="{{ url_for('index') }}">Back to search</a>
+  </div>
+
+  <dl class="detail-grid">
+    <dt>Airline</dt>
+    <dd>{{ flight.airline_name }}</dd>
+
+    <dt>Origin</dt>
+    <dd>{{ flight.origin_code }}</dd>
+
+    <dt>Destination</dt>
+    <dd>{{ flight.dest_code }}</dd>
+
+    <dt>Departure Time (GMT)</dt>
+    <dd>{{ flight.departure_time }}</dd>
+
+    <dt>Plane Type</dt>
+    <dd>{{ flight.plane_type }}</dd>
+
+    <dt>Capacity</dt>
+    <dd>{{ flight.capacity }}</dd>
+
+    <dt>Booked Seats</dt>
+    <dd>{{ flight.booked_seats }}</dd>
+
+    <dt>Available Seats</dt>
+    <dd>{{ flight.available_seats }}</dd>
+  </dl>
+</section>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Search Flights{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Search Flights</h2>
+      <p class="intro">Enter airport codes and a date range to view scheduled flights.</p>
+    </div>
+    <p class="badge">Direct routes only</p>
+  </div>
+
+  {% if error_message %}
+  <p class="message error">{{ error_message }}</p>
+  {% endif %}
+
+  <form action="{{ url_for('search_flights') }}" method="get" class="search-form">
+    <div class="field-group">
+      <label for="origin_code">Origin airport code</label>
+      <input
+        id="origin_code"
+        name="origin_code"
+        type="text"
+        maxlength="3"
+        placeholder="JFK"
+        value="{{ form_data.origin_code }}"
+        required
+      >
+    </div>
+
+    <div class="field-group">
+      <label for="dest_code">Destination airport code</label>
+      <input
+        id="dest_code"
+        name="dest_code"
+        type="text"
+        maxlength="3"
+        placeholder="LAX"
+        value="{{ form_data.dest_code }}"
+        required
+      >
+    </div>
+
+    <div class="field-group">
+      <label for="start_date">Start date</label>
+      <input
+        id="start_date"
+        name="start_date"
+        type="date"
+        value="{{ form_data.start_date }}"
+        required
+      >
+    </div>
+
+    <div class="field-group">
+      <label for="end_date">End date</label>
+      <input
+        id="end_date"
+        name="end_date"
+        type="date"
+        value="{{ form_data.end_date }}"
+        required
+      >
+    </div>
+
+    <div class="form-actions">
+      <button type="submit">Search Flights</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

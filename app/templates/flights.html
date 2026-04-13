@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Flights{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="header-row">
+    <div>
+      <h2>Available Flights</h2>
+      <p class="intro">
+        {{ origin_code }} to {{ dest_code }} from {{ start_date.isoformat() }} to {{ end_date.isoformat() }}
+      </p>
+    </div>
+    <a class="secondary-link" href="{{ url_for('index') }}">New search</a>
+  </div>
+
+  {% if flights %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Flight</th>
+          <th>Date</th>
+          <th>Origin</th>
+          <th>Destination</th>
+          <th>Departure Time (GMT)</th>
+          <th>Plane Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for flight in flights %}
+        <tr>
+          <td>
+            <a
+              class="flight-link"
+              href="{{ url_for('flight_detail', flight_number=flight.flight_number, departure_date=flight.departure_date) }}"
+            >
+              {{ flight.flight_number }}
+            </a>
+            <div class="cell-subtitle">{{ flight.airline_name }}</div>
+          </td>
+          <td>{{ flight.departure_date }}</td>
+          <td>{{ flight.origin_code }}</td>
+          <td>{{ flight.dest_code }}</td>
+          <td>{{ flight.departure_time }}</td>
+          <td>{{ flight.plane_type }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="message">No flights matched this route and date range.</p>
+  {% endif %}
+</section>
+{% endblock %}
